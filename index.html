@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>무료 SVG / 애니메이션 SVG 아이콘 모음</title>
+  <style>
+    :root{
+      --bg:#09090b; --card:#09090b; --muted:#a1a1aa; --text:#fafafa;
+      --border:#27272a; --accent:#8b5cf6; --accent-fg:#c4b5fd;
+      --ring:rgba(139,92,246,.25); --input:#18181b; --badge-oss:#065f46;
+      --badge-oss-text:#6ee7b7; --badge-mixed:#78350f; --badge-mixed-text:#fcd34d;
+    }
+    *{box-sizing:border-box; margin:0}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+      background:var(--bg); color:var(--text);
+      line-height:1.5;
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:10;
+      border-bottom:1px solid var(--border);
+      background:rgba(9,9,11,.85); backdrop-filter:blur(12px);
+      padding:20px 16px;
+    }
+    .wrap{max-width:960px; margin:0 auto}
+    h1{font-size:18px; font-weight:600; letter-spacing:-.3px}
+    .sub{color:var(--muted); font-size:13px; margin-top:4px}
+
+    /* Toolbar */
+    .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+    .input,.select{
+      background:var(--input); border:1px solid var(--border); color:var(--text);
+      border-radius:6px; padding:8px 12px; font-size:13px; outline:none;
+      transition:border-color .15s;
+    }
+    .input:focus,.select:focus{border-color:var(--accent)}
+    .input{flex:1; min-width:200px}
+    .select{min-width:150px}
+    .btn{
+      background:var(--input); border:1px solid var(--border); color:var(--text);
+      padding:8px 14px; border-radius:6px; font-size:13px;
+      cursor:pointer; transition:background .15s;
+    }
+    .btn:hover{background:#27272a}
+    .btn.active{border-color:var(--accent); background:var(--ring)}
+
+    .count{color:var(--muted); font-size:12px; margin-top:10px}
+
+    /* Grid */
+    main{padding:20px 16px}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}}
+
+    /* Card */
+    .card{
+      border:1px solid var(--border); border-radius:8px;
+      padding:14px 16px; transition:border-color .15s;
+    }
+    .card:hover{border-color:#3f3f46}
+    .card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+    .card-title{
+      font-size:14px; font-weight:600; color:var(--text);
+      text-decoration:none; transition:color .15s;
+    }
+    .card-title:hover{color:var(--accent-fg)}
+    .card-desc{font-size:13px; color:var(--muted); margin-top:4px}
+    .card-note{font-size:12px; color:#71717a; margin-top:8px}
+
+    /* Badges */
+    .badges{display:flex; gap:4px; flex-shrink:0}
+    .badge{
+      font-size:11px; font-weight:500; padding:2px 8px;
+      border-radius:9999px; white-space:nowrap;
+    }
+    .badge-type{background:#1e1b4b; color:#a78bfa}
+    .badge-oss{background:var(--badge-oss); color:var(--badge-oss-text)}
+    .badge-mixed{background:var(--badge-mixed); color:var(--badge-mixed-text)}
+
+    /* Tags */
+    .tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:10px}
+    .tag{
+      font-size:11px; color:var(--muted); background:var(--input);
+      border:1px solid var(--border); padding:2px 8px; border-radius:9999px;
+    }
+
+    /* Actions */
+    .actions{display:flex; gap:6px; margin-top:10px}
+    .action-btn{
+      font-size:14px; color:var(--muted); background:transparent;
+      border:1px solid var(--border); width:30px; height:30px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius:6px; cursor:pointer; transition:all .15s;
+    }
+    .action-btn:hover{color:var(--text); border-color:#3f3f46; background:#18181b}
+    .action-btn.starred{color:var(--accent-fg); border-color:var(--accent)}
+
+    /* Footer */
+    .footer{
+      padding:24px 16px; color:#52525b; font-size:12px;
+      border-top:1px solid var(--border); margin-top:20px;
+    }
+
+    /* Tips */
+    .tips{
+      margin-top:16px; padding:14px 16px;
+      border:1px solid var(--border); border-radius:8px;
+      font-size:13px; color:var(--muted);
+    }
+    .tips b{color:var(--text); font-weight:500}
+    .tips ul{margin:8px 0 0 16px}
+    .tips li+li{margin-top:4px}
+
+    /* Toast */
+    .toast{
+      position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(8px);
+      background:#18181b; border:1px solid var(--border);
+      padding:8px 16px; border-radius:6px;
+      font-size:12px; color:var(--text);
+      opacity:0; pointer-events:none;
+      transition:.2s;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>무료 SVG / 애니메이션 SVG 아이콘 모음</h1>
+      <p class="sub">필요한 아이콘 사이트를 빠르게 찾고, 즐겨찾기로 관리하세요.</p>
+
+      <div class="toolbar">
+        <input id="q" class="input" placeholder="검색: 사이트명, 키워드 (lottie, loading, cc0...)" />
+        <select id="type" class="select">
+          <option value="all">전체</option>
+          <option value="static">정적 SVG</option>
+          <option value="animated">애니메이션</option>
+        </select>
+        <select id="license" class="select">
+          <option value="all">라이선스 전체</option>
+          <option value="oss">오픈소스/CC0</option>
+          <option value="mixed">혼합(무료+유료)</option>
+        </select>
+        <button id="showStar" class="btn">즐겨찾기</button>
+        <button id="reset" class="btn">초기화</button>
+      </div>
+
+      <div class="count"><span id="countBadge">0</span>개 표시</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="grid" class="grid"></div>
+
+    <div class="tips">
+      <b>사용 팁</b>
+      <ul>
+        <li>"무료"라도 <b>상업적 사용</b>, <b>출처 표기</b> 조건이 다를 수 있어요. 각 사이트 라이선스를 확인하세요.</li>
+        <li>프로젝트 내에서 <b>아이콘 스타일</b>(라인/필/라운드)을 통일하면 완성도가 올라갑니다.</li>
+        <li>애니메이션은 <b>SVG(CSS/SMIL)</b> 또는 <b>Lottie(JSON)</b> 형태로 제공됩니다.</li>
+      </ul>
+    </div>
+  </main>
+
+  <div class="footer">
+    <div class="wrap">즐겨찾기는 브라우저 LocalStorage에 저장됩니다.</div>
+  </div>
+
+  <div id="toast" class="toast">복사됨!</div>
+
+  <script>
+    const SITES = [
+      {
+        name: "SVG Repo",
+        url: "https://www.svgrepo.com/",
+        type: "static",
+        license: "oss",
+        highlight: "대규모 무료 SVG 검색, 상업적 사용 가능 리소스 다수",
+        tags: ["huge", "svg", "search", "open-source"],
+        notes: "아이콘별 라이선스 표시 확인 권장"
+      },
+      {
+        name: "OpenSVG",
+        url: "https://opensvg.dev/icons",
+        type: "static",
+        license: "oss",
+        highlight: "오픈소스 SVG 아이콘 보관/검색",
+        tags: ["svg", "open-source", "icons"],
+        notes: "아이콘 소스별 라이선스 확인"
+      },
+      {
+        name: "All SVG Icons",
+        url: "https://allsvgicons.com/",
+        type: "static",
+        license: "oss",
+        highlight: "여러 아이콘팩을 한 곳에서 검색/탐색",
+        tags: ["svg", "icons", "collections"],
+        notes: "팩/아이콘별 사용 조건 상이"
+      },
+      {
+        name: "OpenIconLibrary",
+        url: "https://openiconlibrary.com/",
+        type: "static",
+        license: "oss",
+        highlight: "무료 아이콘 라이브러리(다양한 스타일)",
+        tags: ["svg", "icons"],
+        notes: "아이콘별 라이선스 확인"
+      },
+      {
+        name: "Flowbite Icons",
+        url: "https://flowbite.com/icons/",
+        type: "static",
+        license: "oss",
+        highlight: "Tailwind/React 친화적인 오픈소스 SVG 아이콘",
+        tags: ["svg", "tailwind", "react", "ui"],
+        notes: "개발 워크플로에 잘 맞음"
+      },
+      {
+        name: "Lineicons (Free)",
+        url: "https://lineicons.com/free-icons",
+        type: "static",
+        license: "mixed",
+        highlight: "무료 아이콘팩 제공(형식 다양)",
+        tags: ["svg", "pack", "ui"],
+        notes: "무료/유료 구분 및 조건 확인"
+      },
+      {
+        name: "Flaticon (SVG 섹션)",
+        url: "https://www.flaticon.com/kr/free-icons/svg",
+        type: "static",
+        license: "mixed",
+        highlight: "대형 아이콘 플랫폼(무료+프리미엄 혼합)",
+        tags: ["svg", "platform", "mixed"],
+        notes: "무료 아이콘은 출처표기 등 조건 가능"
+      },
+      {
+        name: "Icons8",
+        url: "https://icons8.kr/icons/set/svg",
+        type: "static",
+        license: "mixed",
+        highlight: "다양한 스타일/플랫폼 아이콘 제공",
+        tags: ["svg", "styles", "mixed"],
+        notes: "사용 조건/플랜 확인"
+      },
+      {
+        name: "Icon-Icons",
+        url: "https://icon-icons.com/ko/",
+        type: "static",
+        license: "mixed",
+        highlight: "무료 SVG/PNG/ICO 아이콘 모음",
+        tags: ["svg", "png", "ico"],
+        notes: "아이콘별 사용 조건 확인"
+      },
+      {
+        name: "Flaticon Animated Icons",
+        url: "https://www.flaticon.com/animated-icons",
+        type: "animated",
+        license: "mixed",
+        highlight: "애니메이션 아이콘 대형 컬렉션(SVG/GIF/JSON 등)",
+        tags: ["animated", "svg", "lottie", "gif"],
+        notes: "무료/유료 및 출처표기 조건 확인"
+      },
+      {
+        name: "IconScout (Animated)",
+        url: "https://iconscout.com/animated-icons",
+        type: "animated",
+        license: "mixed",
+        highlight: "애니메이션 아이콘 라이브러리(커스터마이징 지원)",
+        tags: ["animated", "lottie", "json", "svg"],
+        notes: "다운로드 포맷/플랜 확인"
+      },
+      {
+        name: "Loading.io (Icons)",
+        url: "https://loading.io/icon/",
+        type: "animated",
+        license: "mixed",
+        highlight: "로딩/스피너 중심, 생성/커스터마이징 가능",
+        tags: ["loading", "spinner", "svg", "generator"],
+        notes: "상업적 사용 조건 확인"
+      },
+      {
+        name: "ToolsFever Animated SVG Icons",
+        url: "https://toolsfever.com/free-resources/free-svg-animated-icons-library/",
+        type: "animated",
+        license: "mixed",
+        highlight: "애니메이션 SVG 아이콘 라이브러리(색/속도 조절 등)",
+        tags: ["animated", "svg", "library"],
+        notes: "개별 아이콘 라이선스/출처 확인"
+      },
+      {
+        name: "AnimatedIcons.co",
+        url: "https://animatedicons.co/",
+        type: "animated",
+        license: "mixed",
+        highlight: "애니메이션 아이콘(SVG/Lottie/PNG) 제공",
+        tags: ["animated", "svg", "lottie"],
+        notes: "무료 사용 범위 확인"
+      },
+      {
+        name: "Freepik Animated Icons",
+        url: "https://www.freepik.com/animated-icons",
+        type: "animated",
+        license: "mixed",
+        highlight: "애니메이션 아이콘 모음(옵션 다양)",
+        tags: ["animated", "platform", "mixed"],
+        notes: "무료/유료 및 출처표기 조건 확인"
+      },
+      {
+        name: "All SVG Icons – Animated",
+        url: "https://allsvgicons.com/collections/animated/",
+        type: "animated",
+        license: "oss",
+        highlight: "애니메이션 SVG 컬렉션(로딩/스피너 등)",
+        tags: ["animated", "svg", "open-source"],
+        notes: "팩/아이콘별 조건 상이"
+      },
+      {
+        name: "Gradienty Animated Icons",
+        url: "https://gradienty.codes/animated-icons",
+        type: "animated",
+        license: "mixed",
+        highlight: "미려한 스타일의 애니메이션 아이콘 라이브러리",
+        tags: ["animated", "svg", "style"],
+        notes: "다운로드/사용 조건 확인"
+      },
+      {
+        name: "LottieFiles (SVG/Free)",
+        url: "https://lottiefiles.com/",
+        type: "animated",
+        license: "mixed",
+        highlight: "Lottie 애니메이션 중심(웹/앱에서 매우 많이 사용)",
+        tags: ["lottie", "json", "animated", "community"],
+        notes: "에셋별 라이선스/크레딧 확인"
+      }
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+    const grid = $("#grid");
+    const q = $("#q");
+    const type = $("#type");
+    const license = $("#license");
+    const showStar = $("#showStar");
+    const reset = $("#reset");
+    const countBadge = $("#countBadge");
+    const toast = $("#toast");
+
+    const STAR_KEY = "svg_site_stars_v1";
+    let stars = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]"));
+    let starOnly = false;
+
+    function saveStars(){
+      localStorage.setItem(STAR_KEY, JSON.stringify([...stars]));
+    }
+
+    function showToast(msg="복사됨!"){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1100);
+    }
+
+    async function copy(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("URL 복사됨!");
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("URL 복사됨!");
+      }
+    }
+
+    function matches(site){
+      const qq = q.value.trim().toLowerCase();
+      const t = type.value;
+      const l = license.value;
+
+      if (starOnly && !stars.has(site.url)) return false;
+      if (t !== "all" && site.type !== t) return false;
+      if (l !== "all" && site.license !== l) return false;
+
+      if (!qq) return true;
+      const hay = [
+        site.name, site.url, site.highlight, site.notes,
+        ...(site.tags || [])
+      ].join(" ").toLowerCase();
+      return hay.includes(qq);
+    }
+
+    function typeLabel(v){
+      return v === "animated" ? "애니메이션" : "정적 SVG";
+    }
+
+    function render(){
+      const items = SITES.filter(matches);
+      grid.innerHTML = "";
+      countBadge.textContent = items.length;
+
+      for(const s of items){
+        const card = document.createElement("div");
+        card.className = "card";
+        const isStar = stars.has(s.url);
+
+        card.innerHTML = `
+          <div class="card-head">
+            <div style="min-width:0">
+              <a class="card-title" href="${s.url}" target="_blank" rel="noopener">${s.name}</a>
+              <p class="card-desc">${s.highlight}</p>
+            </div>
+            <div class="badges">
+              <span class="badge badge-type">${typeLabel(s.type)}</span>
+              <span class="badge ${s.license === "oss" ? "badge-oss" : "badge-mixed"}">${s.license === "oss" ? "OSS" : "혼합"}</span>
+            </div>
+          </div>
+          <div class="tags">
+            ${(s.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("")}
+          </div>
+          <p class="card-note">${s.notes}</p>
+          <div class="actions">
+            <button class="action-btn" data-copy="${s.url}" title="URL 복사"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <button class="action-btn${isStar ? " starred" : ""}" data-star="${s.url}" title="즐겨찾기"><svg width="14" height="14" viewBox="0 0 24 24" fill="${isStar ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+
+      grid.querySelectorAll("[data-copy]").forEach(btn=>{
+        btn.addEventListener("click", ()=>copy(btn.getAttribute("data-copy")));
+      });
+      grid.querySelectorAll("[data-star]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const url = btn.getAttribute("data-star");
+          if (stars.has(url)) stars.delete(url);
+          else stars.add(url);
+          saveStars();
+          render();
+        });
+      });
+    }
+
+    [q, type, license].forEach(el => el.addEventListener("input", render));
+    showStar.addEventListener("click", ()=>{
+      starOnly = !starOnly;
+      showStar.classList.toggle("active", starOnly);
+      showStar.textContent = starOnly ? "전체 보기" : "즐겨찾기";
+      render();
+    });
+    reset.addEventListener("click", ()=>{
+      q.value = "";
+      type.value = "all";
+      license.value = "all";
+      starOnly = false;
+      showStar.classList.remove("active");
+      showStar.textContent = "즐겨찾기";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
